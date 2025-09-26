@@ -1,0 +1,877 @@
+/* ======================================
+   반응형 CSS - 섹션별 정리 (스크롤바 항상 표시)
+====================================== */
+
+/* 1024px 이하에서 스크롤바 항상 표시 */
+@media (max-width: 1024px) {
+    /* 스크롤바 항상 보이게 하기 */
+    ::-webkit-scrollbar {
+        width: 12px; /* 스크롤바 너비 증가 */
+        display: block; /* 스크롤바 표시 */
+        background: rgba(0, 0, 0, 0.1); /* 트랙 배경색 */
+    }
+
+    ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1); /* 스크롤바 트랙 배경 */
+        border-radius: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.4); /* 스크롤바 thumb 색상 */
+        border-radius: 6px;
+        border: 1px solid rgba(0, 0, 0, 0.1); /* 테두리 추가 */
+        transition: background 0.3s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.6); /* hover 시 더 진하게 */
+    }
+
+    /* Firefox용 스크롤바 */
+    html {
+        scrollbar-width: auto; /* auto로 변경하여 항상 표시 */
+        scrollbar-color: rgba(255, 255, 255, 0.4) rgba(0, 0, 0, 0.1); /* thumb track */
+    }
+
+    /* body 스크롤 허용 */
+    body {
+        overflow-y: scroll !important; /* scroll로 변경하여 항상 스크롤바 표시 */
+        overflow-x: hidden; /* 가로 스크롤 숨김 */
+    }
+}
+
+/* ======================================
+   [전체 섹션 높이 설정] - 1024px 이하
+====================================== */
+@media (max-width: 1024px) {
+    /* intro와 contact는 100vh 유지 */
+    #intro,
+    #contact {
+        height: 100vh;
+    }
+
+    /* about, skill, project만 자동 높이로 변경 */
+    #about,
+    #skill,
+    .p-sct {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    /* 기본 패딩 설정 */
+    #intro {
+        padding: 0;
+    }
+
+    .i-contain {
+        height: 100vh;
+        padding: 50px 0;
+        box-sizing: border-box; /* 패딩을 높이에 포함 */
+    }
+
+    #about {
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    #contact {
+        padding: 80px 40px;
+        box-sizing: border-box; /* 패딩을 높이에 포함 */
+    }
+
+    /* ===== 터치 디바이스 대응: 모든 hover 효과 비활성화 ===== */
+    
+    /* Header 링크 hover 비활성화 */
+    header h1 a:hover,
+    .h-wrap a:hover {
+        color: inherit;
+        transform: none;
+    }
+
+    /* About 섹션 hover 비활성화 */
+    .depth2 > li:hover,
+    .depth2 > li:hover strong {
+        color: inherit;
+        transform: none;
+    }
+
+    /* Skill 섹션 hover 비활성화 */
+    .s-item:hover {
+        transform: none;
+        background: none;
+        border-radius: 0;
+        padding-left: inherit;
+        padding-right: inherit;
+    }
+
+    .s-item:hover .s-name,
+    .s-item:hover .s-per {
+        color: inherit;
+        transform: none;
+    }
+
+    .s-item:hover .s-text {
+        color: inherit;
+    }
+
+    /* Project 버튼 hover 비활성화 */
+    .p-btn:hover,
+    .p-btns a:hover {
+        background: inherit;
+        color: inherit;
+        transform: none;
+    }
+
+    /* ===== 터치 친화적 :active 효과 추가 ===== */
+    
+    /* Header 링크 터치 효과 */
+    header h1 a:active,
+    .h-wrap a:active {
+        transform: scale(0.98);
+        opacity: 0.8;
+        transition: all 0.15s ease;
+    }
+
+    /* About 섹션 터치 효과 */
+    .depth2 > li:active {
+        transform: translateX(3px);
+        transition: transform 0.15s ease;
+    }
+
+    /* Skill 섹션 터치 효과 */
+    .s-item:active {
+        transform: translateX(5px);
+        background: rgba(255, 255, 255, 0.02);
+        transition: all 0.15s ease;
+    }
+
+    /* Project 버튼 터치 효과 */
+    .p-btn:active,
+    .p-btns a:active {
+        transform: scale(0.98);
+        opacity: 0.8;
+        transition: all 0.15s ease;
+    }
+
+    /* Navigation 터치 효과 */
+    .m-gnb button:active,
+    .m-gnb a:active {
+        transform: scale(0.98);
+        transition: transform 0.15s ease;
+    }
+
+    .m-menu-item a:active {
+        transform: translateX(5px) scale(0.98);
+        transition: all 0.15s ease;
+    }
+}
+
+/* ======================================
+   [HEADER & INTRO 섹션]
+====================================== */
+
+/* 1024px 이하 */
+@media (max-width: 1024px) {
+    header h1 {
+        left: 25px;
+        top: 25px;
+    }
+
+    header h1 a {
+        font-size: 24px;
+    }
+
+    .h-wrap {
+        padding: 40px 0;
+        font-size: 13px;
+    }
+
+    .i-txt h1 {
+        font-size: 70px;
+    }
+}
+
+/* 768px 이하 */
+@media (max-width: 768px) {
+    .i-contain {
+        padding: 40px 0;
+        box-sizing: border-box;
+    }
+
+    #about {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    #contact {
+        padding: 60px 25px;
+        box-sizing: border-box;
+    }
+
+    header {
+        padding-top: 60px;
+    }
+
+    header h1 {
+        left: 20px;
+        top: 20px;
+    }
+
+    header h1 a {
+        font-size: 22px;
+    }
+
+    .h-wrap {
+        padding: 15px 0;
+        font-size: 11px;
+        gap: 3px;
+    }
+
+    .h-wrap sub {
+        font-size: 10px;
+    }
+
+    .i-txt h1 {
+        font-size: 56px;
+        line-height: 1.2;
+    }
+
+    .i-txt p {
+        font-size: 1rem;
+    }
+}
+
+/* 480px 이하 */
+@media (max-width: 480px) {
+    .i-contain {
+        padding: 30px 0;
+        box-sizing: border-box;
+    }
+
+    #about {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    #contact {
+        padding: 40px 20px;
+        box-sizing: border-box;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 0;
+    }
+
+    header h1 {
+        position: relative;
+        left: 15px;
+        top: 15px;
+    }
+
+    header h1 a {
+        font-size: 20px;
+    }
+
+    .h-wrap {
+        padding: 10px 15px;
+        font-size: 10px;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .i-txt h1 {
+        font-size: 42px;
+        line-height: 1.3;
+    }
+
+    .i-txt p {
+        font-size: 0.9rem;
+    }
+
+    .particle {
+        width: 2px;
+        height: 2px;
+    }
+}
+
+/* ======================================
+   [ABOUT 섹션]
+====================================== */
+
+/* 1400px 이하 */
+@media (max-width: 1400px) {
+    .a-contain {
+        padding: 100px 0;
+    }
+
+    .a-tit {
+        width: 40%;
+    }
+
+    .a-cnt {
+        width: 55%;
+    }
+
+    .depth1>li {
+        width: 100%;
+    }
+
+    .depth1>li:nth-child(even),
+    .depth1>li:nth-child(odd) {
+        transform: translateY(0);
+    }
+}
+
+/* 1024px 이하 */
+@media (max-width: 1024px) {
+    #about {
+        padding: 0 30px;
+    }
+
+    .a-tit>h2 {
+        font-size: 60px;
+    }
+
+    .depth1 {
+        gap: 30px;
+    }
+}
+
+/* 768px 이하 */
+@media (max-width: 768px) {
+    #about {
+        padding: 0 20px;
+    }
+
+    .a-contain {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 80px 0;
+        gap: 40px;
+    }
+
+    .a-tit {
+        width: 100%;
+    }
+
+    .a-tit>h2 {
+        font-size: 48px;
+        padding: 20px 0 0;
+    }
+
+    .a-tit>p {
+        width: 100%;
+    }
+
+    .a-img {
+        width: 150px;
+        margin: 20px 0;
+    }
+
+    .a-cnt {
+        width: 100%;
+    }
+
+    .depth1 {
+        gap: 25px;
+    }
+
+    .depth1>li {
+        width: 100%;
+    }
+
+    .depth2>li {
+        font-size: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .depth2>li>strong {
+        min-width: 80px;
+    }
+}
+
+/* 480px 이하 */
+@media (max-width: 480px) {
+    .a-tit>h2 {
+        font-size: 36px;
+    }
+
+    .a-img {
+        width: 120px;
+    }
+
+    .depth1>li>h3 {
+        font-size: 1rem;
+        padding: 0 0 15px;
+    }
+
+    .depth2>li {
+        font-size: 0.9rem;
+        gap: 10px;
+    }
+
+    .depth2>li>strong {
+        min-width: 70px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ======================================
+   [SKILL 섹션]
+====================================== */
+
+/* 1300px 이하 */
+@media (max-width: 1300px) {
+    #skill {
+        padding: 0 60px;
+    }
+
+    .s-contain {
+        gap: 60px;
+    }
+
+    .s-list {
+        margin-left: 60px;
+    }
+}
+
+/* 1200px 이하 */
+@media (max-width: 1200px) {
+    #skill {
+        padding: 0 50px;
+    }
+
+    .s-contain-text {
+        font-size: 85px;
+        width: 260px;
+    }
+
+    .s-contain {
+        gap: 50px;
+    }
+
+    .s-list {
+        margin-left: 50px;
+    }
+
+    .s-item {
+        grid-template-columns: 110px 1fr 70px;
+        gap: 25px;
+        padding: 22px 0;
+    }
+}
+
+/* 1024px 이하 */
+@media (max-width: 1024px) {
+    #skill {
+        height: auto;
+        min-height: 100vh;
+        padding: 60px 40px;
+    }
+
+    .s-contain {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+    }
+
+    .s-contain-text {
+        font-size: 70px;
+        width: auto;
+    }
+
+    .s-list {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+    }
+
+    .s-item {
+        grid-template-columns: 100px 1fr 60px;
+        gap: 20px;
+        padding: 18px 0;
+    }
+}
+
+/* 768px 이하 */
+@media (max-width: 768px) {
+    #skill {
+        padding: 50px 30px;
+    }
+
+    .s-contain-text {
+        font-size: 56px;
+    }
+
+    .s-item {
+        grid-template-columns: 90px 1fr 50px;
+        gap: 15px;
+        padding: 15px 0;
+    }
+
+    .s-name {
+        font-size: 14px;
+    }
+
+    .s-text {
+        font-size: 12px;
+    }
+
+    .s-per {
+        font-size: 13px;
+    }
+}
+
+/* 480px 이하 */
+@media (max-width: 480px) {
+    #skill {
+        padding: 40px 20px;
+    }
+
+    .s-contain-text {
+        font-size: 48px;
+    }
+
+    .s-item {
+        grid-template-columns: 80px 1fr 45px;
+        gap: 12px;
+        padding: 12px 0;
+    }
+
+    .s-name {
+        font-size: 13px;
+    }
+
+    .s-text {
+        font-size: 11px;
+    }
+}
+
+/* ======================================
+   [PROJECT 섹션]
+====================================== */
+
+/* 768px 이하 */
+@media (max-width: 768px) {
+    .m-contain {
+        width: 95%;
+        max-height: 95vh;
+    }
+
+    .m-header,
+    .m-cnt {
+        padding: 20px 25px;
+    }
+
+    .m-tit {
+        font-size: 1.5rem;
+    }
+
+    .p-sct {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .p-sct.reverse {
+        flex-direction: column;
+    }
+
+    .p1-cnt,
+    .p2-cnt,
+    .p3-cnt,
+    .p4-cnt,
+    .p-info {
+        flex: none;
+        width: 100%;
+    }
+
+    .p1-cnt,
+    .p2-cnt,
+    .p3-cnt,
+    .p4-cnt {
+        height: 60vh;
+    }
+
+    .p-info {
+        padding: 40px 30px;
+        border: none;
+    }
+
+    .p-sct.reverse .p-info {
+        border: none;
+    }
+
+    .p-tit {
+        font-size: 2.2rem;
+        text-align: center;
+    }
+
+    .p-subtit {
+        text-align: center;
+    }
+
+    .p-btns {
+        justify-content: center;
+    }
+}
+
+/* ======================================
+   [CONTACT 섹션] - 글씨 크기 개선
+====================================== */
+
+/* 1440px 이하 */
+@media (max-width: 1440px) {
+    .c-tit {
+        font-size: 150px;
+    }
+
+    .c-item {
+        font-size: 68px;
+    }
+
+    .c-item.email:hover::before,
+    .c-item.github:hover::before,
+    .c-item.instagram:hover::before {
+        left: 525px;
+    }
+}
+
+/* 1024px 이하 */
+@media (max-width: 1024px) {
+    #contact {
+        padding: 0 30px;
+        box-sizing: border-box; /* 패딩을 높이에 포함 */
+    }
+
+    .c-tit {
+        font-size: 106px;
+        margin-top: 35px;
+    }
+
+    .c-item {
+        font-size: 48px;
+        padding-left: 15px;
+    }
+
+    .c-item.email:hover::before,
+    .c-item.github:hover::before,
+    .c-item.instagram:hover::before {
+        left: 371px;
+    }
+}
+
+/* 720px 이하 - 화면에 맞게 최적화 */
+@media (max-width: 720px) {
+    #contact {
+        padding: 0 20px;
+    }
+
+    .contact-particle {
+        width: 3px;
+        height: 3px;
+    }
+
+    .c-tit {
+        font-size: 120px; /* 화면에 맞게 조정 */
+        margin-top: 30px;
+        line-height: 1.1; /* 줄 간격 조정 */
+    }
+
+    .c-item {
+        font-size: 55px; /* 화면에 맞게 조정 */
+        margin-bottom: 25px; /* 여백 증가 */
+        padding-left: 12px;
+    }
+
+    .c-item.email:hover::before,
+    .c-item.github:hover::before,
+    .c-item.instagram:hover::before {
+        left: 450px; /* 위치 조정 */
+    }
+}
+
+/* 480px 이하 - 적절한 크기 유지 */
+@media (max-width: 480px) {
+    #contact {
+        padding: 0 18px;
+    }
+
+    .contact-particle {
+        width: 2px;
+        height: 2px;
+    }
+
+    .c-tit {
+        font-size: 85px; /* 화면에 맞는 크기 */
+        margin-top: 25px;
+        letter-spacing: -1px;
+        line-height: 1.1;
+    }
+
+    .c-item {
+        font-size: 40px; /* 적절한 크기 */
+        padding-left: 10px;
+        margin-bottom: 20px; /* 여백 증가 */
+    }
+
+    .c-item.email:hover::before,
+    .c-item.github:hover::before,
+    .c-item.instagram:hover::before {
+        left: 320px; /* 위치 조정 */
+    }
+}
+
+/* 375px 이하 - 작은 화면에 최적화 */
+@media (max-width: 375px) {
+    #contact {
+        padding: 0 15px;
+    }
+
+    .c-tit {
+        font-size: 70px; /* 화면에 맞는 크기 */
+        margin-top: 20px;
+        line-height: 1.1;
+    }
+
+    .c-item {
+        font-size: 35px; /* 적절한 크기 */
+        padding-left: 8px;
+        margin-bottom: 18px; /* 여백 유지 */
+    }
+
+    .c-item:hover {
+        transform: translateX(5px);
+    }
+
+    .c-item.email:hover::before,
+    .c-item.github:hover::before,
+    .c-item.instagram:hover::before {
+        left: 275px; /* 위치 조정 */
+    }
+}
+
+/* 320px 이하 - 최소 화면 최적화 */
+@media (max-width: 320px) {
+    #contact {
+        padding: 0 12px;
+    }
+
+    .c-tit {
+        font-size: 58px; /* 화면에 맞는 크기 */
+        margin-top: 18px;
+        line-height: 1.1;
+    }
+
+    .c-item {
+        font-size: 28px; /* 적절한 크기 */
+        padding-left: 6px;
+        margin-bottom: 15px; /* 여백 유지 */
+    }
+
+    .c-item.email:hover::before,
+    .c-item.github:hover::before,
+    .c-item.instagram:hover::before {
+        left: 220px; /* 위치 조정 */
+    }
+}
+
+/* ======================================
+   [NAVIGATION 섹션]
+====================================== */
+
+/* 768px 이하 */
+@media (max-width: 768px) {
+    .fixed-gnb {
+        display: none;
+    }
+
+    .m-gnb-wrap {
+        display: block;
+    }
+}
+
+/* 480px 이하 */
+@media (max-width: 480px) {
+    .m-gnb {
+        bottom: 20px;
+        padding: 8px 16px;
+    }
+
+    .m-gnb button.open {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+    .m-gnb button.open .btn svg {
+        width: 16px;
+        height: 12px;
+    }
+
+    .m-gnb a.talk {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+    .m-menu-list {
+        padding: 30px 30px 100px;
+    }
+
+    .m-menu-item a {
+        font-size: 32px;
+        padding: 24px 30px;
+    }
+
+    .m-menu-item a i {
+        width: 40px;
+        height: 40px;
+    }
+
+    .m-menu-item a i svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* 375px 이하 */
+@media (max-width: 375px) {
+    .m-gnb {
+        padding: 8px 12px;
+    }
+
+    .m-gnb button.open {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    .m-gnb button.open .btn svg {
+        width: 14px;
+        height: 11px;
+    }
+
+    .m-gnb a.talk {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    .m-menu-list {
+        padding: 24px 20px 80px;
+    }
+
+    .m-menu-item a {
+        font-size: 26px;
+        padding: 20px 24px;
+    }
+
+    .m-menu-item a i {
+        width: 36px;
+        height: 36px;
+    }
+
+    .m-menu-item a i svg {
+        width: 12px;
+        height: 12px;
+    }
+}
